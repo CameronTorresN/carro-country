@@ -1,0 +1,173 @@
+/* Colores: los mismos 5 de la escena 3D (ver src/escena/Escenario.js) */
+:root {
+  --atardecer: #e86a2c;
+  --arena: #f2e8d5;
+  --paja: #e9b44c;
+  --denim: #33566e;
+  --tierra: #2b1d16;
+
+  /* Tipografías: una para el título, una para títulos de sección y una para el texto */
+  --f-display: "Rye", serif;            /* solo el título grande */
+  --f-titulo: "Instrument Serif", serif; /* títulos de sección */
+  --f-texto: "Archivo", sans-serif;      /* texto normal */
+
+  /* Tres tamaños: título, texto y detalle */
+  --t-titulo: clamp(2.2rem, 5vw, 3.6rem);
+  --t-texto: 1rem;
+  --t-detalle: 0.8rem;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--tierra);
+  color: var(--arena);
+  font-family: var(--f-texto);
+}
+
+#escena { position: fixed; inset: 0; }
+#escena canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+/* Capas: dejan pasar el ratón, salvo los botones y la carta */
+.capa { position: fixed; inset: 0; pointer-events: none; }
+
+/* Pantalla de carga */
+.carga {
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--tierra);
+}
+.carga-texto {
+  margin: 0;
+  font-size: var(--t-detalle);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.carga-barra { width: min(60vw, 320px); height: 4px; background: rgba(242, 232, 213, 0.2); }
+.carga-barra span {
+  display: block;
+  height: 100%;
+  background: var(--paja);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.2s linear;
+}
+
+/* La carta de la portada */
+.postal {
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(43, 29, 22, 0.1), rgba(43, 29, 22, 0.5));
+}
+.postal[hidden] { display: none; }
+.postal-tilt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.postal-marco {
+  perspective: 900px;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 14px 14px 10px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.postal-marco:focus-visible { outline: 3px solid var(--paja); outline-offset: 4px; }
+.postal-carta {
+  display: block;
+  width: min(86vw, 340px);
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.postal-pista {
+  margin: 0;
+  font-family: var(--f-texto);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tierra);
+  text-align: center;
+}
+
+/* Spotify player, bottom right, above the mute button */
+.spotify {
+  position: fixed;
+  right: 16px;
+  bottom: 60px;
+  z-index: 34;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+}
+.spotify[hidden] { display: none; }
+.spotify iframe { border: 0; border-radius: 8px; }
+
+/* Mensaje de ayuda y texto de controles */
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: 5.5rem;
+  transform: translateX(-50%);
+  z-index: 30;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: rgba(43, 29, 22, 0.8);
+  color: var(--arena);
+  font-size: var(--t-detalle);
+  opacity: 0;
+  pointer-events: none;
+}
+.ayuda {
+  position: fixed;
+  left: 1rem;
+  bottom: 4.2rem;
+  z-index: 30;
+  margin: 0;
+  font-size: var(--t-detalle);
+  color: var(--arena);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.mute {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  pointer-events: auto;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--f-texto);
+  font-size: var(--t-detalle);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--tierra);
+  color: var(--arena);
+  border: 1px solid var(--arena);
+  cursor: pointer;
+}
+
+/* Pantallas de móvil: ajusta solo los márgenes (la historia ya no está) */
+@media (max-width: 820px) {
+  .postal-marco { width: min(88vw, 320px); }
+  .ayuda { display: none; }
+}
+
+.carga[hidden] { display: none; }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>El Carro — Country</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rye&family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="escena" aria-hidden="true"></div>
+
+    <!-- Telón de carga (PantallaCarga) -->
+    <div id="pantalla-carga" class="capa carga" hidden>
+      <p class="carga-texto">Preparando la carretera…</p>
+      <div class="carga-barra"><span></span></div>
+    </div>
+
+    <!-- Postal: carta cerrada. Doble clic sobre la carta para entrar. -->
+    <section id="postal" class="capa postal" aria-label="Carta cerrada">
+      <!-- TODO: el marco compartido del mazo va aquí (no se rediseña). Hoy es un marco provisional. -->
+      <div id="postal-marco" class="postal-marco" title="Doble clic para entrar" tabindex="0">
+        <div class="postal-tilt">
+          <img class="postal-carta" src="/img/card.png" alt="Country — Los Arcanos Mayores de una subcultura: The T=Pickup" width="825" height="1425" />
+          <p class="postal-pista">doble clic para entrar</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spotify's player (shown after the card is double-clicked) -->
+    <div id="spotify" class="spotify" hidden></div>
+    <p id="hint" class="hint" aria-live="polite"></p>
+    <p class="ayuda">↑ acelerar · ↓ freno/reversa · ← → girar · Shift derrape · Espacio bocina · R reiniciar · P post · Esc postal</p>
+    <button id="btn-mute" class="mute" type="button" aria-pressed="false">Música: activa</button>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

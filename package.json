@@ -1,0 +1,19 @@
+{
+  "name": "carro-country",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "El Carro — carta country del mazo grupal \"Los Arcanos Mayores de una subcultura\"",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 5173"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
+}
