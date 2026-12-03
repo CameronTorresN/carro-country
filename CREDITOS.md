@@ -2,7 +2,7 @@
 
 ## Autor
 - Proyecto: **Cam Torres** 
-- Carta del mazo "Los Arcanos Mayores de una subcultura" — *The T=Pickup*, género *Country*
+- Carta del mazo "Los Arcanos Mayores de una subcultura, Country"
 
 ## Dependencias (software de terceros)
 
