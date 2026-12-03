@@ -33,6 +33,7 @@ async function main() {
     // Crea la escena 3D y arranca el bucle de animación
     const mundo = new Mundo({ contenedor: document.getElementById('escena'), tier });
     const escenario = new Escenario(mundo.scene);
+    mundo.registrarControlador(escenario);
     const camara = new Camara(mundo.camera);
     mundo.registrarControlador(camara);
     mundo.iniciar();

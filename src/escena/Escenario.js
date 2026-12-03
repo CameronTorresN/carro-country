@@ -10,6 +10,8 @@ export const PALETA = {
   tierra: 0x2b1d16,
 };
 
+const DURACION_ATARDECER = 5 * 60;
+
 const SKY_VERT = `
   varying vec3 vDir;
   void main() {
@@ -58,14 +60,32 @@ function texturaCarretera() {
 export class Escenario {
   constructor(scene) {
     this.scene = scene;
-    scene.fog = new THREE.Fog(PALETA.atardecer, 70, 280);
+    this.tiempoJugado = 0;
+    this.atardecerActivo = false;
+    this.colores = {
+      cieloDia: new THREE.Color(0x6daee0),
+      horizonteDia: new THREE.Color(0xc5e4f2),
+      nieblaDia: new THREE.Color(0xb9d9e8),
+      solDia: new THREE.Color(0xffedb5),
+      luzDia: new THREE.Color(0xfff0d1),
+      rellenoDia: new THREE.Color(PALETA.arena),
+      hemisferioDia: new THREE.Color(0x9ac8e8),
+      cieloAtardecer: new THREE.Color(PALETA.denim),
+      horizonteAtardecer: new THREE.Color(PALETA.atardecer),
+      nieblaAtardecer: new THREE.Color(PALETA.atardecer),
+      solAtardecer: new THREE.Color(PALETA.atardecer),
+      luzAtardecer: new THREE.Color(PALETA.paja),
+      rellenoAtardecer: new THREE.Color(PALETA.atardecer),
+      hemisferioAtardecer: new THREE.Color(PALETA.denim),
+    };
+    scene.fog = new THREE.Fog(this.colores.nieblaDia, 70, 280);
 
     this.cieloMat = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
       uniforms: {
-        uArriba: { value: new THREE.Color(PALETA.denim) },
-        uHorizonte: { value: new THREE.Color(PALETA.atardecer) },
+        uArriba: { value: this.colores.cieloDia.clone() },
+        uHorizonte: { value: this.colores.horizonteDia.clone() },
         uSolDir: { value: new THREE.Vector3(0, 0.06, -1).normalize() },
         uSolFuerza: { value: 1.0 },
       },
@@ -101,24 +121,70 @@ export class Escenario {
     // El sol
     const solMesh = new THREE.Mesh(
       new THREE.SphereGeometry(9, 24, 16),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETA.atardecer).multiplyScalar(2.6) })
+      new THREE.MeshBasicMaterial({ color: this.colores.solDia.clone().multiplyScalar(2.6) })
     );
-    solMesh.position.set(0, 10, -170);
+    solMesh.position.set(0, 38, -170);
     scene.add(solMesh);
 
     this.sprites = { sol: solMesh };
-    this.sol = new THREE.DirectionalLight(PALETA.paja, 2.2);
-    this.sol.position.set(4, 8, -60);
+    this.sol = new THREE.DirectionalLight(this.colores.luzDia, 2.2);
+    this.sol.position.set(4, 28, -60);
     this.sol.target.position.set(-4, 0, 0);
     scene.add(this.sol, this.sol.target);
 
     // Luz de relleno porque si no el sol me apaga todote
-    this.relleno = new THREE.DirectionalLight(PALETA.arena, 1.1);
+    this.relleno = new THREE.DirectionalLight(this.colores.rellenoDia, 1.1);
     this.relleno.position.set(8, 6, 12);
     this.relleno.target.position.set(-4, 0, 0);
     scene.add(this.relleno, this.relleno.target);
 
-    this.hemi = new THREE.HemisphereLight(PALETA.denim, PALETA.tierra, 0.9);
+    this.hemi = new THREE.HemisphereLight(this.colores.hemisferioDia, PALETA.tierra, 0.9);
     scene.add(this.hemi);
+    this._actualizarAtardecer(0);
+
+    // CAMBIO DE ATARDECER EN CLASE!!
+  }
+
+  iniciarAtardecer() {
+    this.tiempoJugado = 0;
+    this.atardecerActivo = true;
+    this._actualizarAtardecer(0);
+  }
+
+  reiniciarAtardecer() {
+    this.tiempoJugado = 0;
+    this.atardecerActivo = false;
+    this._actualizarAtardecer(0);
+  }
+
+  actualizar(dt) {
+    if (!this.atardecerActivo) return;
+    this.tiempoJugado = Math.min(this.tiempoJugado + dt, DURACION_ATARDECER);
+    this._actualizarAtardecer(this.tiempoJugado / DURACION_ATARDECER);
+  }
+
+  _actualizarAtardecer(progreso) {
+    const c = this.colores;
+    const u = this.cieloMat.uniforms;
+    const solY = THREE.MathUtils.lerp(38, 4.5, progreso);
+
+    u.uArriba.value.lerpColors(c.cieloDia, c.cieloAtardecer, progreso);
+    u.uHorizonte.value.lerpColors(c.horizonteDia, c.horizonteAtardecer, progreso);
+    u.uSolFuerza.value = THREE.MathUtils.lerp(1, 1.1, progreso);
+    u.uSolDir.value.set(0, solY, -170).normalize();
+    this.scene.fog.color.lerpColors(c.nieblaDia, c.nieblaAtardecer, progreso);
+    this.sprites.sol.position.y = solY;
+    this.sprites.sol.material.color
+    
+      .copy(c.solDia)
+      .lerp(c.solAtardecer, progreso)
+      .multiplyScalar(2.6);
+    this.sol.position.y = THREE.MathUtils.lerp(28, 4, progreso);
+    this.sol.intensity = THREE.MathUtils.lerp(2.2, 1.5, progreso);
+    this.sol.color.lerpColors(c.luzDia, c.luzAtardecer, progreso);
+    this.relleno.intensity = THREE.MathUtils.lerp(1.1, 0.7, progreso);
+    this.relleno.color.lerpColors(c.rellenoDia, c.rellenoAtardecer, progreso);
+    this.hemi.intensity = THREE.MathUtils.lerp(0.9, 0.55, progreso);
+    this.hemi.color.lerpColors(c.hemisferioDia, c.hemisferioAtardecer, progreso);
   }
 }

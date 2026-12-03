@@ -61,13 +61,13 @@ export class VistaCarta {
     this.musica.iniciar();
 
     const cam = this.camara;
-    const esc = this.escenario;
     const pose = cam.posesSeguimiento(this.camioneta);
 
     gsap.timeline({
       onComplete: () => {
         cam.seguir = this.camioneta;
         this.estado = 'ruta';
+        this.escenario.iniciarAtardecer();
         this.ayuda.style.display = '';
         document.body.classList.add('en-ruta');
       },
@@ -77,8 +77,6 @@ export class VistaCarta {
       .to(cam.base.pos, { x: pose.pos.x, y: pose.pos.y, z: pose.pos.z, duration: 3, ease: 'power2.inOut' }, 0.4)
       .to(cam.base.mira, { x: pose.mira.x, y: pose.mira.y, z: pose.mira.z, duration: 3, ease: 'power2.inOut' }, 0.4)
       .to(cam, { desfaseX: this._desfaseEscritorio(), duration: 2.4, ease: 'power2.inOut' }, 0.8)
-      .to(esc.sol, { intensity: 1.5, duration: 3.2, ease: 'sine.inOut' }, 0.4)
-      .to(esc.sprites.sol.position, { y: 4.5, duration: 3.2, ease: 'sine.in' }, 0.4)
       .to(this.post.uVineta, { value: 1, duration: 2.2, ease: 'power1.inOut' }, 1.2);
   }
 
@@ -90,6 +88,7 @@ export class VistaCarta {
     document.body.classList.remove('en-ruta');
     this.ayuda.style.display = 'none';
     this.camara.seguir = null;
+    this.escenario.reiniciarAtardecer();
     for (const k of Object.keys(this.camioneta.entrada)) this.camioneta.entrada[k] = false;
     this.camioneta.reiniciar();
     this.casa.apagar();
@@ -110,8 +109,6 @@ export class VistaCarta {
     })
       .to(cam.base.pos, { x: 1.5, y: 2.4, z: 14, duration: 2.4, ease: 'power2.inOut' }, 0)
       .to(cam.base.mira, { x: -4.5, y: 1.0, z: -2, duration: 2.4, ease: 'power2.inOut' }, 0)
-      .to(this.escenario.sol, { intensity: 2.2, duration: 2.4 }, 0)
-      .to(this.escenario.sprites.sol.position, { y: 10, duration: 2.4 }, 0)
       .to(this.post.uVineta, { value: 0.5, duration: 1.5 }, 0.4);
   }
 

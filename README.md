@@ -2,7 +2,7 @@
 
 Carta interactiva del mazo grupal **"Los Arcanos Mayores de una subcultura"**. Carta: *Country* 
 
-> Quien la abra va a manejar de regreso a casa al atardecer, mientras escucha la música que recorre por estados unidos. 
+> Quien la abra va a manejar de regreso a casa mientras escucha música country; la luz cambia gradualmente de día a atardecer durante el viaje.
 
 ## Log de IA
 
